@@ -31,6 +31,22 @@ SessionManagementScreen {
 
     property real fontSize: Kirigami.Theme.defaultFont.pointSize
 
+    // The user picture is 7 grid units wide by default. A bigger one grows upward from the prompt.
+    readonly property real faceSize: Kirigami.Units.gridUnit * Math.max(7, PlasmaLogin.Settings.faceSize)
+    readonly property list<Binding> faceSizeBindings: [
+        Binding {
+            target: root.userList.currentItem
+            property: "faceSize"
+            value: root.faceSize
+            when: root.userList.currentItem !== null
+        },
+        Binding {
+            target: root.userList
+            property: "implicitHeight"
+            value: root.userList.userItemHeight + root.faceSize - Kirigami.Units.gridUnit * 7
+        }
+    ]
+
     signal loginRequest(string username, string password)
 
     onUserSelected: {

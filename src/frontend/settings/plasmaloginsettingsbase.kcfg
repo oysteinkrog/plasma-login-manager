@@ -28,6 +28,12 @@
     <entry name="BlurWallpaper" type="Bool">
       <default>true</default>
     </entry>
+    <!-- Width of the user picture in grid units. -->
+    <entry name="FaceSize" type="Int">
+      <default>7</default>
+      <min>7</min>
+      <max>20</max>
+    </entry>
     <entry name="WallpaperPluginId" type="String">
       <default code="true">defaultWallpaperPluginId()</default>
     </entry>
