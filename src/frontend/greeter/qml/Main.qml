@@ -108,7 +108,7 @@ Item {
             anchors.left: parent.left
             anchors.right: parent.right
 
-            height: root.height + Kirigami.Units.gridUnit * 3
+            height: root.height + Kirigami.Units.gridUnit * 3 + userListComponent.faceShift(root.height) * 2
 
             hoverEnabled: true
 

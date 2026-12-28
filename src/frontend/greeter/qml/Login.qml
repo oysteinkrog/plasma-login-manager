@@ -47,6 +47,13 @@ SessionManagementScreen {
         }
     ]
 
+    // A big user picture needs room for the clock above it, so the picture and the prompt move down, but never so
+    // far that the buttons below leave the screen. This is the distance; the main stack grows by twice as much.
+    function faceShift(screenHeight: real): real {
+        const u = Kirigami.Units.gridUnit;
+        return Math.max(0, Math.min(faceSize + u * 13.5 - screenHeight / 2, screenHeight / 2 - u * 20));
+    }
+
     // A live shader picture over the user picture. Off without a setting; the normal picture is the fallback.
     readonly property LiveFace liveFace: LiveFace {
         parent: root.userList.currentItem

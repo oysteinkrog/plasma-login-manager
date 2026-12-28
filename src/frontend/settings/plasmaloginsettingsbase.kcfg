@@ -32,7 +32,7 @@
     <entry name="FaceSize" type="Int">
       <default>7</default>
       <min>7</min>
-      <max>20</max>
+      <max>40</max>
     </entry>
     <!-- Name of a live user picture in /usr/share/live-face. Empty shows the normal picture. -->
     <entry name="FaceShader" type="String">

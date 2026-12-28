@@ -17,7 +17,6 @@ Item {
     property string effectUrl: /^[a-z0-9-]+$/.test(effectName) ? "file:///usr/share/live-face/" + effectName + "/" : ""
     // Width of the circle.
     property real faceSize
-    property real canvas: 2
     property real loopTime: 60
     property int fps: 30
 
@@ -26,7 +25,7 @@ Item {
     property real time: 0
     readonly property bool shown: visible && Window.visibility !== Window.Hidden
 
-    width: faceSize * canvas
+    width: faceSize
     height: width
     opacity: ready ? 1 : 0
     visible: opacity > 0
@@ -62,7 +61,6 @@ Item {
 
         property real time: root.time
         property real loopTime: root.loopTime
-        property real canvas: root.canvas
         property Image tex0: img0
         property Image tex1: img1.status === Image.Ready ? img1 : img0
         property Image tex2: img2.status === Image.Ready ? img2 : img0
