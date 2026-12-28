@@ -114,7 +114,8 @@ Item {
 
             focus: true
 
-            opacity: loginScreenRoot.uiVisible ? 1 : 0
+            // With AlwaysShowFace the user picture stays, and Login.qml hides only the prompt and the buttons.
+            opacity: loginScreenRoot.uiVisible || PlasmaLogin.Settings.alwaysShowFace ? 1 : 0
             Behavior on opacity {
                 OpacityAnimator {
                     duration: Kirigami.Units.longDuration

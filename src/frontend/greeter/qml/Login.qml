@@ -63,6 +63,21 @@ SessionManagementScreen {
         effectName: PlasmaLogin.Settings.faceShader
     }
 
+    // With AlwaysShowFace, everything below the user picture fades in and out instead of the whole screen.
+    // The column with the prompt and the buttons has no name in SessionManagementScreen, so find it from the inside.
+    property real promptOpacity: loginScreenUiVisible || !PlasmaLogin.Settings.alwaysShowFace ? 1 : 0
+    Behavior on promptOpacity {
+        NumberAnimation {
+            duration: Kirigami.Units.longDuration
+        }
+    }
+    readonly property Binding promptFade: Binding {
+        target: passwordRow.parent?.parent?.parent ?? null
+        property: "opacity"
+        value: root.promptOpacity
+        when: PlasmaLogin.Settings.alwaysShowFace
+    }
+
     signal loginRequest(string username, string password)
 
     onUserSelected: {
@@ -127,6 +142,7 @@ SessionManagementScreen {
     }
 
     RowLayout {
+        id: passwordRow
         Layout.fillWidth: true
 
         PlasmaExtras.PasswordField {

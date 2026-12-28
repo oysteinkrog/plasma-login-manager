@@ -34,6 +34,10 @@
       <min>7</min>
       <max>40</max>
     </entry>
+    <!-- Keep the user picture on the screen when the password prompt is hidden. -->
+    <entry name="AlwaysShowFace" type="Bool">
+      <default>false</default>
+    </entry>
     <!-- Name of a live user picture in /usr/share/live-face. Empty shows the normal picture. -->
     <entry name="FaceShader" type="String">
       <default></default>
