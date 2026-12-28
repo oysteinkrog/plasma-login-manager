@@ -32,6 +32,7 @@ ecm_target_qml_sources(plasma-login-greeter
     SOURCES
     qml/Main.qml
     qml/Login.qml
+    qml/LiveFace.qml
     qml/SessionButton.qml
     qml/KeyboardButton.qml
     qml/GreeterState.qml

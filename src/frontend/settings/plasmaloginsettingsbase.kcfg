@@ -34,6 +34,10 @@
       <min>7</min>
       <max>20</max>
     </entry>
+    <!-- Name of a live user picture in /usr/share/live-face. Empty shows the normal picture. -->
+    <entry name="FaceShader" type="String">
+      <default></default>
+    </entry>
     <entry name="WallpaperPluginId" type="String">
       <default code="true">defaultWallpaperPluginId()</default>
     </entry>

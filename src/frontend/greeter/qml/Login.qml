@@ -47,6 +47,15 @@ SessionManagementScreen {
         }
     ]
 
+    // A live shader picture over the user picture. Off without a setting; the normal picture is the fallback.
+    readonly property LiveFace liveFace: LiveFace {
+        parent: root.userList.currentItem
+        anchors.horizontalCenter: parent?.horizontalCenter
+        y: (faceSize - height) / 2
+        faceSize: root.faceSize
+        effectName: PlasmaLogin.Settings.faceShader
+    }
+
     signal loginRequest(string username, string password)
 
     onUserSelected: {
